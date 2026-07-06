@@ -3,15 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.12.35506.116
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Domain", "Wallet.Domain\WalletCore.Domain.csproj", "{67FF9D43-EA16-454E-B8A3-0BC57A055D60}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Infrastructure", "Wallet.Infrastructure\WalletCore.Infrastructure.csproj", "{D853E331-5C61-476E-BC8D-E5033FD48C18}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Api", "WalletCore.WebApi\WalletCore.Api.csproj", "{FB42ADFD-7F78-4F92-B817-2750CB8732A9}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Application", "WalletCore.Application\WalletCore.Application.csproj", "{CBEDB78B-AF9A-4E72-8DEC-3966B944E9DB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Infrastructure.Messaging", "WalletCore.Infrastructure.Messaging\WalletCore.Infrastructure.Messaging.csproj", "{48DC311C-567D-43F9-92BB-ADE8F6582528}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Domain", "WalletCore.Domain\WalletCore.Domain.csproj", "{E1732642-19C5-884E-E9A7-D43874C5BABE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Infrastructure", "WalletCore.Infrastructure\WalletCore.Infrastructure.csproj", "{9F6F195B-A614-5425-6264-EC14A7553F58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WalletCore.Api", "WalletCore.Api\WalletCore.Api.csproj", "{4A937DF2-DE77-711D-0E94-20369680DDEE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,18 +19,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{67FF9D43-EA16-454E-B8A3-0BC57A055D60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{67FF9D43-EA16-454E-B8A3-0BC57A055D60}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{67FF9D43-EA16-454E-B8A3-0BC57A055D60}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{67FF9D43-EA16-454E-B8A3-0BC57A055D60}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D853E331-5C61-476E-BC8D-E5033FD48C18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D853E331-5C61-476E-BC8D-E5033FD48C18}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D853E331-5C61-476E-BC8D-E5033FD48C18}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D853E331-5C61-476E-BC8D-E5033FD48C18}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FB42ADFD-7F78-4F92-B817-2750CB8732A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FB42ADFD-7F78-4F92-B817-2750CB8732A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FB42ADFD-7F78-4F92-B817-2750CB8732A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FB42ADFD-7F78-4F92-B817-2750CB8732A9}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CBEDB78B-AF9A-4E72-8DEC-3966B944E9DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{CBEDB78B-AF9A-4E72-8DEC-3966B944E9DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CBEDB78B-AF9A-4E72-8DEC-3966B944E9DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -39,6 +27,18 @@ Global
 		{48DC311C-567D-43F9-92BB-ADE8F6582528}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{48DC311C-567D-43F9-92BB-ADE8F6582528}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{48DC311C-567D-43F9-92BB-ADE8F6582528}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E1732642-19C5-884E-E9A7-D43874C5BABE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1732642-19C5-884E-E9A7-D43874C5BABE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1732642-19C5-884E-E9A7-D43874C5BABE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1732642-19C5-884E-E9A7-D43874C5BABE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F6F195B-A614-5425-6264-EC14A7553F58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F6F195B-A614-5425-6264-EC14A7553F58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F6F195B-A614-5425-6264-EC14A7553F58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F6F195B-A614-5425-6264-EC14A7553F58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A937DF2-DE77-711D-0E94-20369680DDEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A937DF2-DE77-711D-0E94-20369680DDEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A937DF2-DE77-711D-0E94-20369680DDEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A937DF2-DE77-711D-0E94-20369680DDEE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
