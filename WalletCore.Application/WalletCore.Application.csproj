@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Wallet.Domain\WalletCore.Domain.csproj" />
+    <ProjectReference Include="..\WalletCore.Domain\WalletCore.Domain.csproj" />
   </ItemGroup>
 
 </Project>

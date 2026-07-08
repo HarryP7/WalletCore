@@ -18,8 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Wallet.Infrastructure\WalletCore.Infrastructure.csproj" />
     <ProjectReference Include="..\WalletCore.Infrastructure.Messaging\WalletCore.Infrastructure.Messaging.csproj" />
+    <ProjectReference Include="..\WalletCore.Infrastructure\WalletCore.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using System.Text.Json;
+using WalletCore.Application.Events;
 using WalletCore.Application.Interfaces;
 using WalletCore.Application.Interfaces.Repository;
 using WalletCore.Domain.Entities;
@@ -66,16 +67,15 @@ public class TransferCommandHandler : IRequestHandler<TransferCommand, bool>
             });
 
             // ПАТТЕРН TRANSACTIONAL OUTBOX: сериализуем событие и пишем в техническую таблицу в той же транзакции
-            var kafkaEvent = new {
+            var kafkaEvent = new MoneyTransferredEvent(
                 request.SourceWalletId,
                 request.DestinationWalletId,
                 request.Amount,
-                TransferredAt = DateTime.UtcNow
-            };
+                TransferredAt: DateTime.UtcNow);
 
             _context.OutboxMessages.Add(new OutboxMessage
             {
-                EventType = OutboxEventType.MoneyTransferredEvent,
+                EventType = nameof(MoneyTransferredEvent),
                 Payload = JsonSerializer.Serialize(kafkaEvent)
             });
 

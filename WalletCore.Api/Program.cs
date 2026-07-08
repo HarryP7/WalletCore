@@ -38,19 +38,23 @@ public class Program
         builder.Services.AddScoped<IWalletQueryService, WalletQueryService>();
 
         // 5. Настройка инфраструктуры Apache Kafka продюсера как Singleton
-        var producer = GetProducer(builder);
-        
-        builder.Services.AddSingleton(producer);
+        builder.Services.AddSingleton(sp => GetProducer(builder));
 
-        // 6. ЗАПУСК ВОРКЕРА: Регистрируем наш Outbox воркер как фоновую службу приложения
+        // 6. Запуск воркера: Регистрируем наш Outbox воркер как фоновую службу приложения
         builder.Services.AddHostedService<OutboxPublisherWorker>();
 
-        // 7. НАСТРОЙКА БЕЗОПАСНОСТИ BACKGROUND SERVICES
+        // 7. Настройка безопасности Background Service
         builder.Services.Configure<HostOptions>(options =>
         {
             // Если воркер выбросит необработанное исключение, хост НЕ упадет (Ignore), 
             // а продолжит логировать ошибку и обслуживать HTTP-запросы
             options.BackgroundServiceExceptionBehavior = BackgroundServiceExceptionBehavior.Ignore;
+        });
+
+        // Строгая проверка зависимостей
+        builder.Host.UseDefaultServiceProvider((context, options) => {
+            options.ValidateScopes = true; // Выдаст ошибку, если Scoped попадет в Singleton
+            options.ValidateOnBuild = true; // Проверит граф зависимостей при старте приложения
         });
 
         var app = builder.Build();

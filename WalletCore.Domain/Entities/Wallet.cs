@@ -19,7 +19,9 @@ public class Wallet
 
     public Wallet(Guid userId, decimal initialBalance)
     {
+        if (userId == Guid.Empty) throw new DomainException("Невалидный ID пользователя");
         if (initialBalance < 0) throw new DomainException("Начальный баланс не может быть отрицательным");
+
         Id = Guid.NewGuid();
         UserId = userId;
         Balance = initialBalance;
